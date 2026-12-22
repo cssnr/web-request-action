@@ -70,7 +70,7 @@ jobs:
           sha256sum "${{ env.release }}/${{ env.dist }}/index.js"
 
       - name: "Commit and Push"
-        uses: suzuki-shunsuke/commit-action@v1.0.0
+        uses: suzuki-shunsuke/commit-action@5eaa5ecce3ffe93d09a85b946dc5136e3713b1b7 # v1.1.0
         with:
           commit_message: ${{ env.tag }}
           branch: ${{ env.release }}
@@ -111,7 +111,7 @@ jobs:
 
       - name: "Send Failure Notification"
         if: ${{ failure() }}
-        uses: sarisia/actions-status-discord@v1
+        uses: sarisia/actions-status-discord@6503b7955d5dbd166d3800b17ebdb5e0cb965443 # v1.17.1
         with:
           webhook: ${{ secrets.DISCORD_WEBHOOK }}
           description: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
